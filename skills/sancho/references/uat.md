@@ -21,7 +21,7 @@ Testers read these cases, so their text (title, preconditions, test data notes, 
 | steps[].expected | What the tester should see after that step, when it matters |
 | expected_result | The final observable outcome that decides pass/fail |
 
-For must-have stories also write negative and edge cases: wrong input, empty state, no network, permission denied, interrupted flow, very long text, another language.
+For must-have stories also write negative and edge cases: wrong input, empty state, no network, permission denied, interrupted flow, very long text, another language. For every must-have flow that writes data, add the standard baseline cases (double submit, slow network, failure keeps input, reload during save, two tabs, empty and error states): table in `references/quality-baseline.md`.
 
 ## Outputs
 

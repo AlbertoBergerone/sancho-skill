@@ -20,7 +20,8 @@
       { "id": "SPE-5", "item": "Non-functional requirements covered: performance, security, privacy, accessibility" },
       { "id": "SPE-6", "item": "Open questions resolved, or listed and marked HYPOTHESIS" },
       { "id": "SPE-7", "item": "No invented requirements: derived ones are marked source=derived and confirmed" },
-      { "id": "SPE-8", "item": "coherence_check.py --stage spec passes" }
+      { "id": "SPE-8", "item": "coherence_check.py --stage spec passes" },
+      { "id": "SPE-9", "item": "Quality baseline: stories that write data carry the baseline criterion (QB-P1); stories that show data name empty and error states (QB-P2)" }
     ],
     "plan": [
       { "id": "PLA-1", "item": "Stack decision matrix with recommendation + 2 alternatives per area; user decision recorded as ADR" },
@@ -32,7 +33,8 @@
       { "id": "PLA-7", "item": "Wireframes for key flows on each target platform (or n/a for non-UI projects)" },
       { "id": "PLA-8", "item": "Environments, branching, versioning (SemVer) and CI strategy defined" },
       { "id": "PLA-9", "item": "Licenses of chosen dependencies compatible with the project license" },
-      { "id": "PLA-10", "item": "Risk register: probability x impact, mitigation, owner" }
+      { "id": "PLA-10", "item": "Risk register: probability x impact, mitigation, owner" },
+      { "id": "PLA-11", "item": "Quality baseline mapped into .sancho/standards/: every QB rule has a concrete project rule or n/a with reason; wireframes show loading, empty, error states" }
     ],
     "tasks": [
       { "id": "TAS-1", "item": "Every story (except wont) has at least one task with an owner" },
@@ -41,7 +43,8 @@
       { "id": "TAS-4", "item": "Tasks reference the standards to load" },
       { "id": "TAS-5", "item": "UAT case for every criterion verified by UAT; steps written for a non-technical tester" },
       { "id": "TAS-6", "item": "coherence_check.py --stage tasks passes" },
-      { "id": "TAS-7", "item": "Execution order / milestones agreed with the user" }
+      { "id": "TAS-7", "item": "Execution order / milestones agreed with the user" },
+      { "id": "TAS-8", "item": "Standard baseline UAT cases (double submit, slow network, failure keeps input...) for every must-have flow that writes data" }
     ],
     "implement": [
       { "id": "IMP-1", "item": "All must-have tasks completed with evidence" },
@@ -50,7 +53,8 @@
       { "id": "IMP-4", "item": "No undisclosed out-of-scope changes (guardrail G7)" },
       { "id": "IMP-5", "item": "Project standards applied; deviations recorded" },
       { "id": "IMP-6", "item": "No secrets in the repository (gitleaks or equivalent check)" },
-      { "id": "IMP-7", "item": "Handoff to QA for each completed story" }
+      { "id": "IMP-7", "item": "Handoff to QA for each completed story" },
+      { "id": "IMP-8", "item": "Quality baseline review recorded for every UI/data task; writes tested for idempotency (same request twice); deviations approved by the user" }
     ],
     "verify": [
       { "id": "VER-1", "item": "Automated test suite executed; results recorded with commands" },
@@ -60,7 +64,8 @@
       { "id": "VER-5", "item": "No open blocker security finding; majors fixed or risk accepted by the user" },
       { "id": "VER-6", "item": "Accessibility review against WCAG 2.2 AA (or n/a)" },
       { "id": "VER-7", "item": "UX review on each target platform (or n/a)" },
-      { "id": "VER-8", "item": "coherence_check.py --stage full passes" }
+      { "id": "VER-8", "item": "coherence_check.py --stage full passes" },
+      { "id": "VER-9", "item": "Baseline UAT cases passed and UX review found no open baseline violation on must-have flows (or n/a)" }
     ],
     "release": [
       { "id": "REL-1", "item": "Version bumped (SemVer) and CHANGELOG.md updated" },

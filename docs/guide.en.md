@@ -90,6 +90,8 @@ A complete project snapshot is in [examples/fieldlog](../examples/fieldlog/WALKT
 
 You can change the level later; Sancho explains what that changes.
 
+**The quality baseline, always on.** Whatever the level, Sancho holds every project to a few ground rules (`references/quality-baseline.md`): a loading indicator and empty/error states for every view that loads data, save buttons guarded against double clicks, idempotent writes on the server (a repeated save never creates a duplicate), the user's input kept after an error, transactions, timeouts, no ignored errors. In PLAN each rule becomes a concrete rule in the project standards, or "n/a" with the reason; in TASKS QA adds the standard UAT cases (double click, slow network, failure). Dropping a rule that applies is your decision, and it is recorded.
+
 ## 7. UAT: testing the product yourself
 
 In TASKS, QA writes acceptance tests in plain language: preconditions, test data, numbered steps, expected result, one platform or device per case. You get them as `docs/uat/UAT.md` (printable, with checkboxes) and `docs/uat/uat.csv` (spreadsheet).

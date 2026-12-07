@@ -90,6 +90,8 @@ Un progetto completo d'esempio è in [examples/fieldlog](../examples/fieldlog/WA
 
 Puoi cambiare livello in seguito: Sancho ti spiega cosa comporta.
 
+**La base di qualità, sempre attiva.** Indipendentemente dal livello, Sancho fa rispettare a ogni progetto alcune regole di fondo (`references/quality-baseline.md`): indicatore di caricamento e stati vuoto/errore per ogni schermata che carica dati, pulsanti di salvataggio protetti dal doppio click, salvataggi idempotenti sul server (un salvataggio ripetuto non crea duplicati), dati inseriti conservati dopo un errore, transazioni, timeout, nessun errore ignorato. In PLAN ogni regola diventa una regola concreta degli standard del progetto, oppure "n/a" con il motivo; in TASKS il QA aggiunge i casi UAT standard (doppio click, rete lenta, errore). Togliere una regola che si applica è una tua decisione, e viene registrata.
+
 ## 7. UAT: collaudare il prodotto di persona
 
 In TASKS il QA scrive i test di accettazione in linguaggio semplice: precondizioni, dati di test, passi numerati, risultato atteso, una piattaforma o un dispositivo per caso. Li ricevi come `docs/uat/UAT.md` (stampabile, con caselle da spuntare) e come `docs/uat/uat.csv` (foglio di calcolo).

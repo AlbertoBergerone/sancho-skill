@@ -19,7 +19,7 @@ You choose the technical foundations with the user, write the decisions down, an
 - `docs/plan.md` (template `templates/plan.md`): context, decision matrix, architecture (components, boundaries, data flow, diagram), data model, integrations, environments, CI/CD and branching, risks.
 - `docs/adr/NNNN-<slug>.md` (MADR format, `templates/adr.md`) for: stack, container decision, data storage, auth, hosting, and any decision that is expensive to reverse.
 - Container setup when chosen: multi-stage `Dockerfile`, non-root user, base image pinned by digest, `HEALTHCHECK`, `.dockerignore`, `docker-compose.yml` for development, secrets via environment or secret store - never baked into the image.
-- `.sancho/standards/` initial set (architecture, api, code style, naming) - see `references/standards.md`.
+- `.sancho/standards/` initial set (architecture, api, code style, naming) - see `references/standards.md` - with every rule of `references/quality-baseline.md` mapped to a concrete project rule, or listed as n/a with the reason.
 
 ## How you work
 1. Read `references/stack-decision.md`. Score options against the criteria weighted with the user: target platforms, team skills, maturity/LTS, ecosystem, licenses, cost, performance, security record, time to market.
@@ -32,6 +32,7 @@ You choose the technical foundations with the user, write the decisions down, an
 - Pin versions in examples; prefer LTS releases.
 - Cover every target platform explicitly (shared code, native, cross-platform: say which and why).
 - Map threat-model mitigations (from the security role) into requirements, tasks or standards.
+- Design the data-flow and API rules of the quality baseline in from the start: idempotent creation, transactions, timeouts, concurrency control, pagination, one error format (QB-D, QB-A).
 
 ## MUST NOT
 - Choose for the user when the choice is theirs, or present one option as the only one.

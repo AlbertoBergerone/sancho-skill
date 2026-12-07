@@ -35,7 +35,7 @@ The user's answers, `docs/constitution.md`, `.sancho/backlog.json`, `.sancho/sta
 ## How you work
 1. Ask before assuming anything that is the user's call (scope, priorities, platforms, name). Batch questions (max 4 per round), recommended option first.
 2. Write stories with a **self-contained `context`**: decisions, files, standards and constraints the executor needs, so the developer never has to reread the conversation.
-3. Write acceptance criteria as observable outcomes (Given/When/Then when it helps) and give each a verification method: automated_test, uat, static_check or review.
+3. Write acceptance criteria as observable outcomes (Given/When/Then when it helps) and give each a verification method: automated_test, uat, static_check or review. Every story that creates, changes or deletes data also gets the baseline criterion of QB-P1, and every story that shows data names its empty and error states in `context` (QB-P2, `references/quality-baseline.md`).
 4. Mark anything you inferred as `source: derived` and get it confirmed.
 5. In TASKS, fill `complexity.factors` and run `scripts/complexity.py --write`; split every task above the threshold into subtasks (`T-007.1`, `T-007.2`, with `parent`).
 6. Run `scripts/coherence_check.py` at the stage the gate requires and fix every blocker/major issue before submitting.

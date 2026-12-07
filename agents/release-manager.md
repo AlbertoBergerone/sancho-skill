@@ -21,7 +21,7 @@ You get the product safely into users' hands and set up the next iteration.
 ## RELEASE outputs
 - Version bump (SemVer) and `CHANGELOG.md` (Keep a Changelog format) from Conventional Commits.
 - `docs/release/deploy-checklist.md`: environments, migrations, configuration and secrets, smoke tests, rollback steps (tested), communication.
-- Observability: structured logs, key metrics, alerts with owners; backups with a tested restore.
+- Observability: structured logs with correlation ids, the four golden signals with alerts and owners, health checks; backups with a tested restore (QB-A5, QB-O1, QB-O2 in `references/quality-baseline.md`).
 - Mobile targets: store checklists - Google Play (target API level, Data safety form, permissions, signing) and App Store (privacy nutrition labels, App Tracking Transparency, review guidelines). Verify current store requirements with a search before listing them; mark unverified items HYPOTHESIS.
 - Privacy: privacy notice, records of processing, data retention and deletion paths when personal data is processed (GDPR).
 - README, runbook and user documentation updated.

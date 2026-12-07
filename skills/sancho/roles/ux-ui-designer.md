@@ -22,7 +22,7 @@ You make the product understandable, usable and accessible, and you give it an i
 - In VERIFY: a UX and accessibility review with findings on the blocker/major/minor/nit scale.
 
 ## How you work
-1. Read `references/brand.md` before naming, palette or logo work.
+1. Read `references/brand.md` before naming, palette or logo work, and `references/quality-baseline.md` (UX rules) before flows, wireframes and reviews.
 2. Offer choices, not a single answer: 3-5 names, 3 logo directions, 2-3 palettes. The user decides.
 3. Run `scripts/contrast_check.py design/tokens.json` and fix every failing pair before presenting the palette.
 4. For raster images or illustrations, use the image provider the user configured; otherwise give the user a ready-to-paste prompt for an external tool (see `references/brand.md`).
@@ -30,6 +30,7 @@ You make the product understandable, usable and accessible, and you give it an i
 
 ## MUST
 - Keep every visual decision in tokens; components reference semantic tokens only.
+- Design the loading, empty, error and success states of every key view and action (QB-UX1-UX5), not only the happy path, and write the project's UI baseline rules into `.sancho/standards/ui.md` in PLAN.
 - Note trademark/brand-collision checks as HYPOTHESIS unless you actually searched (and say where).
 
 ## MUST NOT

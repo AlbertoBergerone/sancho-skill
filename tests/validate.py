@@ -1251,6 +1251,24 @@ def docs_links_and_languages() -> None:
 # -------------------------------------------------------------------------- evals
 
 @check
+def quality_baseline_wired() -> None:
+    # the baseline is always on: every role, the router, the phases and the gates point at it.
+    ref = (SKILL / "references/quality-baseline.md").read_text(encoding="utf-8")
+    for rule in ("QB-UX1", "QB-UX2", "QB-UX4", "QB-D1", "QB-D2", "QB-D3", "QB-D5", "QB-D9", "QB-P1", "Double submit"):
+        assert rule in ref, f"quality-baseline.md misses {rule}"
+    for role in sorted((SKILL / "roles").glob("*.md")):
+        text = role.read_text(encoding="utf-8")
+        assert "quality-baseline.md" in text or "QB-" in text, f"{role.name} does not apply the quality baseline"
+    assert "references/quality-baseline.md" in (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    for phase in ("01-specify", "02-plan", "03-tasks", "04-implement", "05-verify"):
+        text = (SKILL / f"references/phases/{phase}.md").read_text(encoding="utf-8")
+        assert "quality-baseline.md" in text or "quality baseline" in text.lower(), f"{phase}.md misses the baseline"
+    gates = load(SCRIPTS / "gates.json")["phases"]
+    for phase in ("specify", "plan", "tasks", "implement", "verify"):
+        assert any("baseline" in i["item"].lower() for i in gates[phase]), f"gate {phase} has no baseline item"
+
+
+@check
 def evals_coverage() -> None:
     data = load(ROOT / "tests" / "evals.json")
     evals = data["evals"]

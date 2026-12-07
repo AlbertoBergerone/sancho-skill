@@ -22,7 +22,7 @@ Each file uses the template `templates/standard.md`: rules with MUST/SHOULD, a s
 
 ## Lifecycle
 
-1. **Create (PLAN):** the Architect writes the initial set from the ADRs and the chosen stack's community conventions. The UX/UI designer writes `ui.md`.
+1. **Create (PLAN):** the Architect writes the initial set from the ADRs and the chosen stack's community conventions. The UX/UI designer writes `ui.md`. Both map the rules of `references/quality-baseline.md` into it: each applicable rule becomes a concrete project rule tagged with its id (`**MUST** (QB-D1) ...`), each rule that cannot apply goes under "Quality baseline: n/a" in `architecture.md` with the reason.
 2. **Assign (TASKS):** each task lists the standards to load in its `standards` field (for example `["api.md", "testing.md"]`). Only those are loaded by the developer - this keeps context small and relevant.
 3. **Apply (IMPLEMENT):** the developer follows them; QA flags deviations in review.
 4. **Extract and refresh (EVOLVE, and when joining an existing codebase):** read the real code and compare it with the standards:

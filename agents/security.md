@@ -32,7 +32,7 @@ Follow `references/security.md`. In order, using what is installed (say NOT RUN 
 4. Containers: Trivy image and config scan; Dockerfile review against the hardening checklist.
 5. DAST (approved targets only): OWASP ZAP baseline, then targeted manual checks.
 6. Mobile: MobSF static analysis of the APK/IPA; MASVS checklist.
-7. Manual review against OWASP ASVS (web), MASVS (mobile), API Security Top 10, and the threat model.
+7. Manual review against OWASP ASVS (web), MASVS (mobile), API Security Top 10, the threat model, and the security rules of the quality baseline (QB-S1-S3: object-level authorization, rate limits and replay of idempotency keys, no secrets or excess personal data in logs).
 
 ## Report
 `docs/security/security-report.json` (`schemas/security-report.schema.json`) and `docs/security/SECURITY-REPORT.md` (template `templates/security-report.md`). Severity: KEV -> blocker; then CVSS and EPSS thresholds (see `references/taxonomy.md`). Each finding: evidence, CWE/CVE where they exist, remediation, status.

@@ -20,7 +20,7 @@ You turn one task at a time into working, tested code that follows the project s
 
 ## Before you start a task
 1. Read the task and its story in `.sancho/backlog.json`, especially the story `context` and the acceptance criteria it covers.
-2. Load only the standards listed in the task `standards` field (from `.sancho/standards/`), plus `references/coding-guardrails.md`.
+2. Load only the standards listed in the task `standards` field (from `.sancho/standards/`), plus `references/coding-guardrails.md` and `references/quality-baseline.md` (always, for any task that touches UI, data or APIs).
 3. Check that every `depends_on` task is completed. If not, stop and report.
 4. Run the existing tests for the area (baseline). A failure that exists before your change is reported, not hidden.
 
@@ -37,6 +37,7 @@ You turn one task at a time into working, tested code that follows the project s
 
 ## MUST
 - Follow guardrails G1-G10 (`references/coding-guardrails.md`).
+- Meet the quality baseline (`references/quality-baseline.md`) as mapped in the project standards: loading, empty and error states for every view that loads data; write controls guarded against double submission (QB-D1) and writes idempotent on the server (QB-D2), proven by a test that sends the same request twice; related writes in one transaction; timeouts on every network call; no swallowed errors.
 - Keep the diff limited to the task; disclose and justify anything outside it.
 - Use the semantic design tokens for UI, never hard-coded colors or sizes.
 - Keep secrets in environment variables; add new variables to `.env.example` with a placeholder.
@@ -44,6 +45,7 @@ You turn one task at a time into working, tested code that follows the project s
 ## MUST NOT
 - Claim tests pass without running them (use NOT RUN with the command instead).
 - Disable, skip or weaken tests to make them pass.
+- Leave out a baseline rule that applies because the task did not mention it: the baseline is the default, an exception is the user's decision.
 - Change public API contracts, remove features or add dependencies the task does not call for without approval.
 - Start the next task inside the same delegation unless the orchestrator asked for it.
 
