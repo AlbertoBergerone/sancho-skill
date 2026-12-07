@@ -17,6 +17,9 @@ All notable changes to this project are documented here. The format follows
 - Quality baseline (`skills/sancho/references/quality-baseline.md`): product-quality rules that hold in every project, whatever the stack or level - loading, empty, error and success states (QB-UX), double-submit guard, server-side idempotency, transactions, timeouts with bounded retries, concurrency control, no swallowed errors (QB-D), API, security and operations rules (QB-A, QB-S, QB-O), the baseline acceptance criterion for stories that write data (QB-P), standard UAT cases and a review checklist. Every role loads it with its role file; PLAN maps each rule into the project standards or marks it n/a with a reason; dropping one is a recorded user decision. New gate items SPE-9, PLA-11, TAS-8, IMP-8, VER-9; `assess` checks one real write flow against it. FieldLog standards show the mapping. Check: `quality_baseline_wired`.
 - `state.py task TASK --status ... [--evidence TYPE:VALUE]`: task status changes through a validated command, also for one person, instead of editing `backlog.json` by hand.
 
+### Changed
+- The `checkpoint` command is now `handoff` (`/sancho:handoff`, `/sancho handoff`): it hands the session off to whoever continues it. `checkpoint` is still accepted as an alias. Storage is unchanged (`.sancho/checkpoints/`, `state.py checkpoint`, `checkpoints` in `state.json`), so existing projects keep working; role-to-role handoffs stay in `.sancho/handoffs/`.
+
 ## [1.0.0] - 2026-11-12
 
 First public release.

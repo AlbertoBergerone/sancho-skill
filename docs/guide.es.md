@@ -36,7 +36,7 @@ Cada fase termina con un **resumen del gate**: qué se ha producido, resultados 
 | Implementar una tarea concreta | `/sancho:implement T-007` | `/sancho implement T-007` | "sancho, implementa T-007" |
 | UAT guiados | `/sancho:verify uat` | `/sancho verify uat` | "sancho, hagamos los UAT" |
 | Solo comprobaciones de seguridad | `/sancho:verify security` | `/sancho verify security` | "sancho, haz las comprobaciones de seguridad" |
-| Guardar antes de parar | `/sancho:checkpoint` | `/sancho checkpoint` | "sancho, checkpoint" |
+| Guardar antes de parar | `/sancho:handoff` | `/sancho handoff` | "sancho, handoff" |
 | Analizar un proyecto existente | `/sancho:assess` | `/sancho assess` | "sancho, analiza este proyecto" |
 
 <!-- invocation-forms -->
@@ -74,7 +74,7 @@ Un proyecto completo de ejemplo está en [examples/fieldlog](../examples/fieldlo
 | SPECIFY | prioridades (must/should/could/won't), qué queda FUERA de la primera versión, preguntas abiertas | Lee con atención la lista OUT: es la protección de tu alcance. |
 | PLAN | stack (recibes una recomendación y dos alternativas con puntuaciones), contenedores, paleta, logo, riesgos aceptados | Si ya sabes qué tecnología usar, dilo: Sancho la acepta y solo enumera sus riesgos. |
 | TASKS | orden de ejecución e hitos | Las tareas grandes se dividen automáticamente (complejidad superior a 7). |
-| IMPLEMENT | solo cuestiones de alcance y tareas bloqueadas | Pide `status` cada pocas tareas; antes de parar, acepta el checkpoint. |
+| IMPLEMENT | solo cuestiones de alcance y tareas bloqueadas | Pide `status` cada pocas tareas; antes de parar, acepta el handoff. |
 | VERIFY | aprobación de las pruebas de seguridad activas, resultados UAT, aceptación de riesgos residuales | Los UAT los ejecutas tú: Sancho te guía caso por caso. |
 | RELEASE | puesta en producción, publicación en tiendas, migraciones en producción | Cada paso irreversible requiere tu sí explícito. |
 | EVOLVE | retrospectiva, cómo resolver las diferencias entre código y estándares | Mantiene el proyecto coherente para la siguiente vuelta. |
@@ -113,7 +113,7 @@ Cada fallo se convierte en un defecto con una gravedad, una tarea de corrección
 
 - **Cambio de idea:** "reabre SPECIFY, quiero añadir X". Sancho reabre la fase, actualiza el backlog y comprueba el impacto en tareas y UAT.
 - **Saltar una fase:** es posible. Sancho registra el motivo en un ADR (registro de decisiones).
-- **Pausa:** `/sancho:checkpoint` guarda un breve resumen. La próxima vez, `status` lo retoma.
+- **Pausa:** `/sancho:handoff` guarda un breve resumen. La próxima vez, `status` lo retoma.
 
 ## 10. Marca e imágenes
 

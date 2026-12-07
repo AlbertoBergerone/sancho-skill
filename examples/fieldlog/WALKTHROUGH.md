@@ -22,7 +22,7 @@ python ../../skills/sancho/scripts/contrast_check.py design/tokens.json
 | 4 | `/sancho:tasks` | Eleven tasks with dependencies. `complexity.py` scored T-005 at 8 (above 7), so it was split into T-005.1 and T-005.2. QA wrote five UAT cases, exported to Markdown and CSV. | backlog tasks, `.sancho/uat.json`, `docs/uat/` |
 | 5-8 | `/sancho:implement` (repeated) | One task per loop with TDD; each task reached `completed` only after QA re-ran its key test. Example handoff: `.sancho/handoffs/20261020-1530-developer-T-009.json`. | code (not included), handoffs |
 | 9 | `/sancho:verify` | Automated suites run. Security: the user approved a ZAP baseline on `http://localhost:8000` only; gitleaks, semgrep, SCA with KEV/EPSS, trivy run; MobSF NOT RUN. Guided UAT: UAT-001 **failed** -> DEF-001 (major) -> fix task T-010; UAT-002 and UAT-003 passed. | `docs/security/`, updated `.sancho/uat.json` |
-| 10 | `/sancho:checkpoint` | Session saved before stopping. | `.sancho/checkpoints/2026-10-23-1740.md` |
+| 10 | `/sancho:handoff` | Session saved before stopping. | `.sancho/checkpoints/2026-10-23-1740.md` |
 
 ## What `next` says now
 

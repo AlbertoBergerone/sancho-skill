@@ -81,7 +81,7 @@
       { "id": "EVO-2", "item": "Glossary updated" },
       { "id": "EVO-3", "item": "Retrospective written: what worked, what to change" },
       { "id": "EVO-4", "item": "Next iteration backlog drafted" },
-      { "id": "EVO-5", "item": "Checkpoint saved" }
+      { "id": "EVO-5", "item": "Session handoff saved (handoff command)" }
     ]
   }
 }

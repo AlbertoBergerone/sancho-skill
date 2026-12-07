@@ -90,7 +90,7 @@ Para quien no usa Claude Code. Sube `sancho.zip` una vez (consulta la [guía de 
 | `/sancho:status` | Fases, tareas, UAT, defectos, seguridad, bloqueos, siguiente paso |
 | `/sancho:next` | El siguiente paso concreto y quién lo hace |
 | `/sancho:discover` ... `/sancho:evolve` | Ejecuta una fase |
-| `/sancho:checkpoint` | Guarda un resumen reanudable de la sesión |
+| `/sancho:handoff` | Pasa la sesión: guarda un resumen reanudable |
 | `/sancho:assess` | Analiza un proyecto existente: primero los riesgos, luego hoja de ruta o ideas reutilizables (solo lectura) |
 
 Apps de Claude (web, escritorio, móvil) y Claude Code solo con la skill: `/sancho <comando>` con espacio, por ejemplo `/sancho status`, `/sancho verify uat`. O simplemente escribe "sancho, ¿cuál es el siguiente paso?".

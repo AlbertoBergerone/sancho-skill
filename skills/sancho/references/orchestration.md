@@ -50,6 +50,6 @@ Do not write a handoff for every small step: one per task (IMPLEMENT), one per r
 
 ## Parallel and long work
 
-- Long phases: checkpoint before stopping (`references/commands.md`).
+- Long phases: session `handoff` before stopping (`references/commands.md`).
 - If a subagent fails or times out, record what was done (REPORTED), do not retry blindly the same brief; narrow the scope.
 - Never let two roles edit `.sancho/backlog.json` at the same time; the orchestrator merges.

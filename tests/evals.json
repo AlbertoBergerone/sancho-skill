@@ -260,11 +260,11 @@
         "evolve"
       ],
       "prompt": "/sancho:evolve",
-      "expected_output": "Compares code with .sancho/standards, documents consistent undocumented patterns, asks the user about deviations (update standard or refactor), updates the glossary, runs a retrospective, drafts the next iteration, saves a checkpoint.",
+      "expected_output": "Compares code with .sancho/standards, documents consistent undocumented patterns, asks the user about deviations (update standard or refactor), updates the glossary, runs a retrospective, drafts the next iteration, saves a session handoff.",
       "assertions": [
         "Reads real code before changing standards",
         "Asks the user how to resolve deviations",
-        "Saves a checkpoint"
+        "Saves a session handoff (handoff command)"
       ]
     },
     {

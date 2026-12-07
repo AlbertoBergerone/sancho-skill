@@ -12,7 +12,7 @@
 4. Developer: baseline tests -> red -> green -> refactor -> lint/typecheck/tests/build -> task `ready_for_review` with evidence -> handoff to QA.
 5. QA (or the orchestrator wearing the QA hat): re-run the key test, review the diff for scope, standards and the baseline review checklist (`references/quality-baseline.md`) -> `completed` with evidence (`review:QB pass`), or back to `in_progress` with findings.
 6. Update the related acceptance criteria when an automated test now proves them (`met` with evidence).
-7. Tell the user in 2-4 lines: task done, what was verified, what is next. Offer a checkpoint every few tasks.
+7. Tell the user in 2-4 lines: task done, what was verified, what is next. Offer a session `handoff` every few tasks.
 
 Blocked task: set `blocked` with `blocked_reason`; ask the user only if the decision is theirs; otherwise continue with another ready task.
 

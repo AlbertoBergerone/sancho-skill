@@ -36,7 +36,7 @@ Each phase ends with a **gate summary**: what was produced, checklist results, o
 | Implement a given task | `/sancho:implement T-007` | `/sancho implement T-007` | "sancho, implement T-007" |
 | Guided UAT | `/sancho:verify uat` | `/sancho verify uat` | "sancho, let's run the UAT" |
 | Security checks only | `/sancho:verify security` | `/sancho verify security` | "sancho, run the security checks" |
-| Save before stopping | `/sancho:checkpoint` | `/sancho checkpoint` | "sancho, checkpoint" |
+| Save before stopping | `/sancho:handoff` | `/sancho handoff` | "sancho, handoff" |
 | Analyze an existing project | `/sancho:assess` | `/sancho assess` | "sancho, analyze this project" |
 
 <!-- invocation-forms -->
@@ -74,7 +74,7 @@ A complete project snapshot is in [examples/fieldlog](../examples/fieldlog/WALKT
 | SPECIFY | priorities (must/should/could/won't), what stays OUT of the first version, open questions | Read the OUT list carefully: it is your scope protection. |
 | PLAN | stack (you get a recommendation and two alternatives with scores), containers, palette, logo, accepted risks | If you already know the technology, say so: Sancho accepts it and only lists the risks. |
 | TASKS | execution order and milestones | Big tasks are split automatically (complexity above 7). |
-| IMPLEMENT | only scope questions and blocked tasks | Ask for `status` every few tasks; offer a checkpoint before stopping. |
+| IMPLEMENT | only scope questions and blocked tasks | Ask for `status` every few tasks; offer a handoff before stopping. |
 | VERIFY | approval for active security tests, UAT results, accepting residual risks | You run the UAT: Sancho guides you one case at a time. |
 | RELEASE | go-live, store submission, production migrations | Every irreversible step needs your explicit yes. |
 | EVOLVE | retrospective, how to resolve differences between code and standards | It keeps the project consistent for the next round. |
@@ -113,7 +113,7 @@ Every failure becomes a defect with a severity, a fix task and a re-test. The ph
 
 - **Change of mind:** "reopen SPECIFY, I want to add X". Sancho reopens the phase, updates the backlog and checks the impact on tasks and UAT.
 - **Skip a phase:** possible. Sancho records the reason in an ADR (decision record).
-- **Pause:** `/sancho:checkpoint` saves a short summary. Next time, `status` picks it up.
+- **Pause:** `/sancho:handoff` saves a short summary. Next time, `status` picks it up.
 
 ## 10. Brand and images
 

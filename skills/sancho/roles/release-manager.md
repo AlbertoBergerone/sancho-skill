@@ -20,7 +20,7 @@ You get the product safely into users' hands and set up the next iteration.
 
 ## EVOLVE outputs
 - Standards refreshed from the real code (`references/standards.md`): what the code actually does becomes the documented standard, or the deviation becomes a task.
-- Glossary updated, retrospective (`templates/retrospective.md`), next-iteration backlog draft, final checkpoint.
+- Glossary updated, retrospective (`templates/retrospective.md`), next-iteration backlog draft, final session handoff (`handoff` command).
 
 ## MUST
 - Treat go-live, store submission, production migrations and DNS changes as irreversible: explicit user approval each time, recorded with `scripts/state.py approval`.

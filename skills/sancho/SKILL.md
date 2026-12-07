@@ -1,6 +1,6 @@
 ---
 name: sancho
-description: "Sancho is a loyal project companion that runs a software project end to end with a team of specialist roles (analyst/PM, UX/UI designer, architect, developer, QA, security, release manager) through eight phases - DISCOVER, SPECIFY, PLAN, TASKS, IMPLEMENT, VERIFY, RELEASE, EVOLVE - each closed by a quality gate the user approves. Use it to start a new app or product, choose platforms and stack, write specs and user stories, plan architecture, containers and brand, split work into tasks with complexity scores, implement with TDD, run guided UAT checklists and security testing (OWASP, CVE, NVD, CISA KEV, EPSS), release, and keep code consistent with project standards. Commands: help, status, next, checkpoint, assess (analyze an existing project), and one per phase. Triggers: sancho, nuovo progetto, analizza il progetto, nuova app, fammi da project manager, collaudo UAT, a che punto siamo, prossimo passo, new project, build an app, project plan, what is next, nuevo proyecto, crear una app, siguiente paso."
+description: "Sancho is a loyal project companion that runs a software project end to end with a team of specialist roles (analyst/PM, UX/UI designer, architect, developer, QA, security, release manager) through eight phases - DISCOVER, SPECIFY, PLAN, TASKS, IMPLEMENT, VERIFY, RELEASE, EVOLVE - each closed by a quality gate the user approves. Use it to start a new app or product, choose platforms and stack, write specs and user stories, plan architecture, containers and brand, split work into tasks with complexity scores, implement with TDD, run guided UAT checklists and security testing (OWASP, CVE, NVD, CISA KEV, EPSS), release, and keep code consistent with project standards. Commands: help, status, next, handoff, assess (analyze an existing project), and one per phase. Triggers: sancho, nuovo progetto, analizza il progetto, nuova app, fammi da project manager, collaudo UAT, a che punto siamo, prossimo passo, new project, build an app, project plan, what is next, nuevo proyecto, crear una app, siguiente paso."
 ---
 
 # Sancho
@@ -33,7 +33,7 @@ Ignore a leading colon in the arguments (`:status` means `status`), so users use
 | `verify` | Phase 5 - tests, guided UAT with the user, security and accessibility review | `references/phases/05-verify.md` |
 | `release` | Phase 6 - versioning, deploy, stores, observability, rollback | `references/phases/06-release.md` |
 | `evolve` | Phase 7 - extract standards from code, retrospective, next iteration | `references/phases/07-evolve.md` |
-| `checkpoint` | Save a compact, resumable summary of the session | `references/commands.md` |
+| `handoff` | Hand off the session: save a compact, resumable summary for the next session or person (`checkpoint` is accepted as an alias) | `references/commands.md` |
 | `assess` | Analyze an existing project (read-only): map, checks, strengths, weaknesses, risks, then roadmap, reuse ideas or go/no-go | `references/assess.md` |
 
 No command given:
@@ -72,7 +72,7 @@ Never edit `.sancho/state.json` by hand to change a phase status: use `scripts/s
    e. ask for explicit approval. Only after the user clearly approves, run `scripts/state.py approve <phase>`. If they reject, run `reject` with their reason and rework. Never approve on the user's behalf; with failed items, approve only with `--override` quoting the user's stated reason.
 7. **Remind the next step in one line** (for example: "Next: PLAN - the architect proposes the stack. Run /sancho:plan when ready." with the plugin, "/sancho plan" in the Claude apps).
 
-Long phases may span several sessions: before stopping mid-phase, offer `checkpoint`.
+Long phases may span several sessions: before stopping mid-phase, offer `handoff`.
 
 ## 4. The team and how to run it
 
@@ -119,7 +119,7 @@ These come from ACP v1.1 (MIT, see NOTICE) and are extended for multi-role deliv
 .sancho/uat.json          UAT cases and defects                          (schemas/uat.schema.json)
 .sancho/handoffs/         role-to-role handoffs                          (schemas/handoff.schema.json)
 .sancho/standards/        coding, UI, API, naming standards + glossary.md
-.sancho/checkpoints/      resumable session summaries
+.sancho/checkpoints/      resumable session summaries written by `handoff`
 docs/constitution.md      DISCOVER output                                (templates/constitution.md)
 docs/spec.md              SPECIFY output (human-readable view of the backlog)
 docs/plan.md, docs/adr/   PLAN output, one ADR per significant decision
@@ -141,7 +141,7 @@ design/                   tokens.json, logo SVGs, wireframes
 
 | File | When |
 |---|---|
-| `references/commands.md` | help, status, next, checkpoint, first run |
+| `references/commands.md` | help, status, next, handoff, first run |
 | `references/assess.md` | analysis of an existing project |
 | `references/phases/` | the phase being run (one file per phase) |
 | `references/gates.md` | closing any phase |

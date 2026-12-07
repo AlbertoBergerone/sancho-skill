@@ -65,7 +65,7 @@ function commandsFor(status: Record<string, any> | null) {
   const list = [
     { cmd: '/sancho:status', why: 'dove siamo' },
     { cmd: '/sancho:next', why: 'il prossimo passo' },
-    { cmd: '/sancho:checkpoint', why: 'salva un punto di ripresa' },
+    { cmd: '/sancho:handoff', why: 'passa la sessione: salva un punto di ripresa' },
     { cmd: '/sancho:assess', why: 'controllo di coerenza' },
     { cmd: '/sancho:help', why: 'tutti i comandi' },
   ]

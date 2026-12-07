@@ -1,4 +1,4 @@
-# Commands: help, status, next, checkpoint, first run
+# Commands: help, status, next, handoff, first run
 
 All output in the language of the user's latest message; a message that shows no clear language keeps the language of the conversation so far (that of the most recent message that had one), and `settings.language` applies only when there is none. Command names stay in English.
 
@@ -22,7 +22,7 @@ How it works: eight phases, each closed by a gate you approve.
 You decide: name, platforms, stack, brand, scope, every gate, go-live.
 Small projects (L0-L1) skip PLAN, RELEASE and EVOLVE.
 
-Commands: help [topic] · status · next · checkpoint · assess · one per phase
+Commands: help [topic] · status · next · handoff · assess · one per phase
 Lost? Type "next".
 ```
 
@@ -75,7 +75,7 @@ Blockers: none
 Next (developer): Fix DEF-001 (major): sign-in error reveals that an email is not registered (TM-01)
 ```
 
-Blockers are only the `BLOCKER:` lines the script prints, one per line; when it prints none, write "none", and never promote a major defect or finding to a blocker. Use only the output of `scripts/state.py status`: do not open the backlog, UAT, security or code files to enrich it (reading a recent checkpoint to resume, as described under checkpoint, is the only exception). Keep the same layout every time, also when the user asks again or in another language, and end with exactly one NEXT line, never a list of actions. Do not add analysis the user did not ask for: no tables of cases, no links between findings, no recommendations, no notes on where the data comes from. If the user wants details, they ask: add nothing after the NEXT line.
+Blockers are only the `BLOCKER:` lines the script prints, one per line; when it prints none, write "none", and never promote a major defect or finding to a blocker. Use only the output of `scripts/state.py status`: do not open the backlog, UAT, security or code files to enrich it (reading a recent checkpoint to resume, as described under handoff, is the only exception). Keep the same layout every time, also when the user asks again or in another language, and end with exactly one NEXT line, never a list of actions. Do not add analysis the user did not ask for: no tables of cases, no links between findings, no recommendations, no notes on where the data comes from. If the user wants details, they ask: add nothing after the NEXT line.
 
 No project (`.sancho/state.json` missing): say in one line that there is no Sancho project in this folder, ask whether the project is in another folder, and offer DISCOVER. Do not show the tour and do not create files.
 
@@ -87,7 +87,9 @@ A question that asks both where things stand and what to do ("a che punto siamo?
 
 Run `scripts/state.py next`. Present the single step, who does it, and the command to run. If the step is the user's (approve a gate, run a UAT case, make a decision), say exactly what they need to do. If it is a role's, offer to start it now.
 
-## checkpoint
+## handoff
+
+Hands the session off to whoever continues it: the user tomorrow, a colleague, a new chat. `checkpoint` (the command's former name) is accepted as an alias. Not to be confused with the role-to-role handoffs in `.sancho/handoffs/` (JSON, `schemas/handoff.schema.json`): this one is the session summary, and its files keep their historical name, checkpoint.
 
 Write `.sancho/checkpoints/<YYYY-MM-DD-HHMM>.md` from `templates/checkpoint.md`, then run `scripts/state.py checkpoint --file <path>`. Keep: objective, phase and gate status, constraints, decisions (with ADR links), files changed, VERIFIED results with evidence, open issues with severity, approvals granted, next actions. Drop chat history and dead ends unless they prevent repeating a mistake. A checkpoint is not memory: tell the user it must be read at the start of the next session (Sancho does it automatically when `status` runs and a recent checkpoint exists).
 

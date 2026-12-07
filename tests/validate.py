@@ -118,7 +118,7 @@ def agents_in_sync_with_roles() -> None:
 
 @check
 def commands_present() -> None:
-    expected = {"help", "status", "next", "checkpoint", "discover", "specify", "plan", "tasks",
+    expected = {"help", "status", "next", "handoff", "discover", "specify", "plan", "tasks",
                 "implement", "verify", "release", "evolve"}
     found = {p.stem for p in (ROOT / "commands").glob("*.md")}
     assert expected <= found, f"missing commands: {sorted(expected - found)}"

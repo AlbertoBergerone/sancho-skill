@@ -90,7 +90,7 @@ For people who do not use Claude Code. Upload `sancho.zip` once (see the [instal
 | `/sancho:status` | Phases, tasks, UAT, defects, security, blockers, next step |
 | `/sancho:next` | The single next step and who does it |
 | `/sancho:discover` ... `/sancho:evolve` | Run a phase |
-| `/sancho:checkpoint` | Save a resumable summary of the session |
+| `/sancho:handoff` | Hand off the session: save a resumable summary |
 | `/sancho:assess` | Analyze an existing project: risks first, then roadmap or reuse ideas (read-only) |
 
 Claude apps (web, desktop, mobile) and Claude Code with the skill only: `/sancho <command>` with a space, for example `/sancho status`, `/sancho verify uat`. Or just write "sancho, what's next?".
