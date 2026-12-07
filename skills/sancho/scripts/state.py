@@ -17,7 +17,7 @@ Run from the project root (or any subfolder). State lives in .sancho/state.json.
   skip       PHASE --reason TEXT --adr docs/adr/NNNN-....md
   approval   --action TEXT --scope TEXT [--window START/END]   record an authorization the user granted
   decision   --summary TEXT --by user|agent [--adr PATH]
-  checkpoint --file PATH                   record a saved checkpoint
+  checkpoint --file PATH                   record a saved session handoff (handoff command)
   validate                                 validate state, backlog, UAT, team and event log files
   task       TASK --status S [--reason TEXT] [--evidence TYPE:VALUE ...] [--note TEXT]
                                            set a task's status (evidence: commit:SHA, test:"CMD", file:PATH, ...)
@@ -1311,7 +1311,7 @@ def cmd_status(a: argparse.Namespace) -> int:
                   + (f" ({', '.join(g['approved_by'])})" if g["approved_by"] else "")
                   + (f"; waiting for {', '.join(g['waiting_for'])}" if g["waiting_for"] else ""))
     if data["last_checkpoint"]:
-        print(f"last checkpoint: {data['last_checkpoint']}")
+        print(f"last handoff: {data['last_checkpoint']}")
     print(f"NEXT ({data['next']['who']}): {data['next']['action']}")
     return code
 
@@ -1588,7 +1588,7 @@ def cmd_checkpoint(a: argparse.Namespace) -> int:
     p = open_project()
     p.state.setdefault("checkpoints", []).append({"at": now_iso(), "file": a.file})
     p.save()
-    print(f"checkpoint recorded: {a.file}")
+    print(f"handoff recorded: {a.file}")
     return 0
 
 

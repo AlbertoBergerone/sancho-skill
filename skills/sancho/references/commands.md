@@ -57,7 +57,7 @@ End every help answer with the current `next` line when a project exists.
 Run `scripts/state.py status` (or `--json` and format it). Show:
 1. project line: name, level, platforms;
 2. phase strip with symbols (approved, skipped, in progress, awaiting approval, rejected, not started);
-3. counts: tasks by status, UAT by result, open defects by severity, unresolved security findings by severity (open or not_verified; the script counts them from the findings, not from the report summary, which also includes fixed ones), closed findings by status, NOT RUN count, last checkpoint;
+3. counts: tasks by status, UAT by result, open defects by severity, unresolved security findings by severity (open or not_verified; the script counts them from the findings, not from the report summary, which also includes fixed ones), closed findings by status, NOT RUN count, last handoff;
 4. blockers, each on its own line;
 5. the NEXT line.
 
@@ -70,7 +70,7 @@ Tasks: completed 11, in progress 1
 UAT: pass 2, fail 1, not tested 2
 Open defects: major 1
 Security (open): blocker 0, major 1, minor 1, nit 0 · closed: fixed 1 · NOT RUN: 1
-Last checkpoint: 2026-10-23 17:40
+Last handoff: 2026-10-23 17:40
 Blockers: none
 Next (developer): Fix DEF-001 (major): sign-in error reveals that an email is not registered (TM-01)
 ```
